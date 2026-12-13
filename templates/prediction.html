@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CustomerIQ | AI Prediction</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8ff;
+            color: #172554;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            position: fixed;
+            background: white;
+            padding: 30px 20px;
+            border-right: 1px solid #e5eaf5;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #1769ff;
+            margin-bottom: 40px;
+        }
+
+        .nav a {
+            display: block;
+            text-decoration: none;
+            color: #64748b;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 9px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #eaf1ff;
+            color: #1769ff;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 35px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            max-width: 750px;
+            box-shadow: 0 5px 25px rgba(30, 64, 175, 0.06);
+        }
+
+        .card h2 {
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 18px 0 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dbe3f0;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #1769ff;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 14px 22px;
+            background: #1769ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #0753df;
+        }
+
+        #predictionMessage {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .success {
+            display: block !important;
+            background: #e8f8ef;
+            color: #16733c;
+        }
+
+        .error {
+            display: block !important;
+            background: #fff0f0;
+            color: #c62828;
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .nav {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">CustomerIQ</div>
+
+        <nav class="nav">
+            <a href="/">Home</a>
+            <a href="/">Dashboard</a>
+            <a href="/customers">Customers</a>
+            <a href="/prediction" class="active">AI Prediction</a>
+            <a href="/analytics">Segment Analytics</a>
+            <a href="/insights">Customer Insights</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <h1>AI Customer Segment Prediction</h1>
+        <p class="subtitle">
+            Predict a customer's segment using our machine learning model.
+        </p>
+
+        <section class="card">
+
+            <h2>Customer Intelligence Predictor</h2>
+
+            <p class="description">
+                Enter the customer's annual income and spending score.
+                CustomerIQ will use its trained K-Means model to predict
+                the customer's segment.
+            </p>
+
+            <form id="predictionForm">
+
+                <label for="predictIncome">
+                    Annual Income (in thousands)
+                </label>
+
+                <input
+                    type="number"
+                    id="predictIncome"
+                    min="0"
+                    step="any"
+                    placeholder="Example: 50"
+                    required
+                >
+
+                <label for="predictSpending">
+                    Spending Score (1–100)
+                </label>
+
+                <input
+                    type="number"
+                    id="predictSpending"
+                    min="1"
+                    max="100"
+                    step="any"
+                    placeholder="Example: 75"
+                    required
+                >
+
+                <button type="submit" id="predictButton">
+                    Predict Customer Segment
+                </button>
+
+            </form>
+
+            <div id="predictionMessage"></div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const predictionForm = document.getElementById("predictionForm");
+
+        predictionForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const income = Number(
+                document.getElementById("predictIncome").value
+            );
+
+            const spending = Number(
+                document.getElementById("predictSpending").value
+            );
+
+            const message = document.getElementById("predictionMessage");
+            const button = document.getElementById("predictButton");
+
+            message.className = "";
+            message.style.display = "block";
+            message.textContent = "Analyzing customer data...";
+
+            button.disabled = true;
+
+            try {
+
+                const response = await fetch("/api/predict", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        annual_income: income,
+                        spending_score: spending
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.error || "Prediction failed");
+                }
+
+                message.className = "success";
+
+                message.innerHTML =
+                    "<strong>Prediction Successful!</strong><br>" +
+                    "Predicted Customer Segment: <strong>Cluster " +
+                    result.cluster + "</strong>";
+
+            } catch (error) {
+
+                message.className = "error";
+                message.textContent = error.message;
+
+            } finally {
+
+                button.disabled = false;
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1015 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CustomerIQ | Customer Insights</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f8faff;
+            color: #172554;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: white;
+            padding: 32px 20px;
+            border-right: 1px solid #edf0f6;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 700;
+            color: #1769ff;
+            margin-bottom: 45px;
+            letter-spacing: -1px;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin: 0 12px 15px;
+        }
+
+        .nav a {
+            display: block;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            text-decoration: none;
+            color: #64748b;
+            font-size: 14px;
+            border-radius: 9px;
+            transition: .2s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #edf4ff;
+            color: #1769ff;
+        }
+
+        .nav a.active {
+            font-weight: 600;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 245px;
+            padding: 38px 42px;
+            max-width: 1650px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .header h1 {
+            font-size: 29px;
+            letter-spacing: -.8px;
+            margin-bottom: 9px;
+        }
+
+        .header p {
+            color: #7b879b;
+            font-size: 14px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .live-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #16845b;
+            background: #eaf8f1;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            background: #18b879;
+            border-radius: 50%;
+        }
+
+        .refresh-btn {
+            background: #1769ff;
+            color: white;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .refresh-btn:hover {
+            background: #0752db;
+        }
+
+        /* STAT CARDS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 34px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #edf0f6;
+            border-radius: 12px;
+            padding: 23px;
+            transition: .2s;
+        }
+
+        .stat-card:hover {
+            border-color: #cbdcff;
+            transform: translateY(-3px);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .stat-label {
+            color: #7b879b;
+            font-size: 13px;
+        }
+
+        .stat-icon {
+            width: 37px;
+            height: 37px;
+            border-radius: 9px;
+            background: #edf4ff;
+            color: #1769ff;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+        }
+
+        .stat-card h2 {
+            font-size: 27px;
+            font-weight: 700;
+            color: #172554;
+            margin-bottom: 7px;
+        }
+
+        .stat-note {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* SECTION HEADER */
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .section-header h2 {
+            font-size: 19px;
+            margin-bottom: 6px;
+        }
+
+        .section-header p {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .filter {
+            padding: 10px 13px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            color: #475569;
+            outline: none;
+        }
+
+        /* CHARTS */
+
+        
+/* CHARTS - PROFESSIONAL BI DASHBOARD */
+
+.charts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+.chart-card {
+    background: #ffffff;
+    border: 1px solid #e7edf5;
+    border-radius: 14px;
+    padding: 18px;
+    min-width: 0;
+    box-shadow: 0 4px 18px rgba(30, 70, 120, 0.06);
+    transition: 0.25s ease;
+}
+
+.chart-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 25px rgba(30, 70, 120, 0.10);
+    border-color: #cbdcff;
+}
+
+.chart-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #172554;
+    margin-bottom: 6px;
+}
+
+.chart-description {
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.chart-container {
+    height: 190px;
+    position: relative;
+}
+
+.wide {
+    grid-column: auto;
+}
+
+        
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1150px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main {
+                padding: 30px 25px;
+            }
+        }
+
+        @media(max-width: 850px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 20px;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .stats,
+            .charts {
+                grid-template-columns: 1fr;
+            }
+
+            .wide {
+                grid-column: auto;
+            }
+
+            .main {
+                padding: 22px 15px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">CustomerIQ</div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="nav">
+            <a href="/">Home</a>
+            <a href="/">Dashboard</a>
+            <a href="/customers">Customers</a>
+            <a href="/prediction">AI Prediction</a>
+            <a href="/analytics">Segment Analytics</a>
+            <a href="/insights" class="active">Customer Insights</a>
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="header">
+
+            <div>
+                <h1>Customer Insights</h1>
+                <p>Understand customer behavior through meaningful data.</p>
+            </div>
+
+            <div class="header-actions">
+                <div class="live-status">
+                    <span class="live-dot"></span>
+                    Customer Data
+                </div>
+
+                <button class="refresh-btn" onclick="loadInsights()">
+                    ↻ Refresh
+                </button>
+            </div>
+
+        </header>
+
+        <!-- KPI CARDS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total Customers</span>
+                    <span class="stat-icon">♙</span>
+                </div>
+                <h2 id="totalCustomers">0</h2>
+                <span class="stat-note">Registered customer records</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Customer Segments</span>
+                    <span class="stat-icon">◈</span>
+                </div>
+                <h2 id="totalSegments">0</h2>
+                <span class="stat-note">Identified customer groups</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Average Income</span>
+                    <span class="stat-icon">₹</span>
+                </div>
+                <h2 id="averageIncome">--</h2>
+                <span class="stat-note">Across available records</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Average Spending</span>
+                    <span class="stat-icon">↗</span>
+                </div>
+                <h2 id="averageSpending">--</h2>
+                <span class="stat-note">Customer spending score</span>
+            </div>
+
+        </section>
+
+        <!-- ANALYTICS -->
+
+        <section>
+
+            <div class="section-header">
+                <div>
+                    <h2>Customer Analytics</h2>
+                    <p>Explore patterns and compare customer segments.</p>
+                </div>
+
+                <select id="segmentFilter" class="filter">
+                    <option value="all">All Segments</option>
+                </select>
+            </div>
+
+            <div class="charts">
+
+                <div class="chart-card">
+                    <h3 class="chart-title">Customer Distribution</h3>
+                    <p class="chart-description">
+                        Customer share across different segments
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="segmentChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3 class="chart-title">Customers by Segment</h3>
+                    <p class="chart-description">
+                        Number of customers in each group
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="countChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card wide">
+                    <h3 class="chart-title">Income vs Spending Analysis</h3>
+                    <p class="chart-description">
+                        Relationship between annual income and spending score
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="incomeChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3 class="chart-title">Average Income by Segment</h3>
+                    <p class="chart-description">
+                        Compare average annual income between groups
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="avgIncomeChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3 class="chart-title">Average Spending by Segment</h3>
+                    <p class="chart-description">
+                        Compare spending scores between groups
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="avgSpendingChart"></canvas>
+                    </div>
+                </div>
+                <!-- CUSTOMER SEGMENT GUIDE -->
+
+                <div class="chart-card">
+
+                    <h3 class="chart-title">Customer Segment Guide</h3>
+
+                     <p class="chart-description">
+                         Understand the behaviour of each customer group.
+                    </p>
+
+                     <table style="width:100%; border-collapse:collapse; text-align:left; font-size:11px;">
+
+                        <tr style="background:#edf4ff; color:#1769ff;">
+                            <th style="padding:6px;">Segment</th>
+                            <th style="padding:6px;">Customers</th>
+                            <th style="padding:6px;">Avg. Income</th>
+                            <th style="padding:6px;">Avg. Spending</th>
+                        </tr>
+
+                        <tbody id="segmentTableBody">
+                        </tbody>
+
+                    </table>
+                </div>  
+
+
+                <div class="chart-card">
+
+                    <h3 class="chart-title">Customer Segment Classification</h3>
+
+                        <p class="chart-description">
+                        Income and spending characteristics of each segment.
+                        </p>
+
+                <table style="width:100%; border-collapse:collapse; text-align:left; font-size:11px;">
+                 <thead>
+                      <tr style="background:#edf4ff; color:#1769ff;">
+                          <th style="padding:8px;">Segment</th>
+                            <th style="padding:8px;">Customer Type</th>
+                        </tr>
+                </thead>
+
+                <tbody id="classificationTableBody">
+                </tbody>
+                </table>
+
+             </div>
+
+            </div>
+
+            <p id="message"></p>
+
+
+        </section>
+
+    </main>
+
+    <script>
+
+        let allCustomers = [];
+        const chartInstances = {};
+
+        const colors = [
+            "#1769ff",
+            "#35a5ff",
+            "#725cff",
+            "#00b8d9",
+            "#18b879",
+            "#f0a43c"
+        ];
+
+        function getNumber(value) {
+            if (
+                value === null ||
+                value === undefined ||
+                value === ""
+            ) {
+                return null;
+            }
+
+            const number = Number(value);
+
+            return Number.isFinite(number) ? number : null;
+        }
+
+        function getCluster(customer) {
+            return getNumber(customer.cluster);
+        }
+
+        function getAverage(values) {
+            if (values.length === 0) return null;
+
+            return values.reduce((a, b) => a + b, 0) / values.length;
+        }
+
+        function drawChart(id, config) {
+
+            if (chartInstances[id]) {
+                chartInstances[id].destroy();
+            }
+
+            chartInstances[id] = new Chart(
+                document.getElementById(id),
+                config
+            );
+        }
+
+        function baseOptions() {
+            return {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: "bottom",
+                        labels: {
+                            usePointStyle: true,
+                            padding: 18,
+                            color: "#64748b"
+                        }
+                    }
+                }
+            };
+        }
+
+        function updateCharts() {
+
+            const selected =
+                document.getElementById("segmentFilter").value;
+
+            const customers = selected === "all"
+                ? allCustomers
+                : allCustomers.filter(c =>
+                    String(getCluster(c)) === selected
+                );
+
+            const assigned = customers.filter(c =>
+                getCluster(c) !== null
+            );
+
+            const groups = {};
+
+            assigned.forEach(c => {
+
+                const cluster = String(getCluster(c));
+
+                if (!groups[cluster]) {
+                    groups[cluster] = [];
+                }
+
+                groups[cluster].push(c);
+
+            });
+
+            const labels = Object.keys(groups).sort(
+                (a, b) => Number(a) - Number(b)
+            );
+
+            const counts = labels.map(
+                label => groups[label].length
+            );
+
+            const averageIncomes = labels.map(label => {
+
+                const values = groups[label]
+                    .map(c => getNumber(c.annual_income))
+                    .filter(v => v !== null);
+
+                return getAverage(values) ?? 0;
+
+            });
+
+            const averageSpendings = labels.map(label => {
+
+                const values = groups[label]
+                    .map(c => getNumber(c.spending_score))
+                    .filter(v => v !== null);
+
+                return getAverage(values) ?? 0;
+
+            });
+          
+// CLASSIFICATION USING ALL CUSTOMERS
+
+const allGroups = {};
+
+allCustomers.forEach(c => {
+    const cluster = getCluster(c);
+
+    if (cluster === null) return;
+
+    if (!allGroups[cluster]) {
+        allGroups[cluster] = [];
+    }
+
+    allGroups[cluster].push(c);
+});
+
+const allLabels = Object.keys(allGroups).sort(
+    (a, b) => Number(a) - Number(b)
+);
+
+const overallIncome = getAverage(
+    allCustomers
+        .map(c => getNumber(c.annual_income))
+        .filter(v => v !== null)
+);
+
+const overallSpending = getAverage(
+    allCustomers
+        .map(c => getNumber(c.spending_score))
+        .filter(v => v !== null)
+);
+
+const classificationBody =
+    document.getElementById("classificationTableBody");
+
+classificationBody.innerHTML = allLabels.map(label => {
+
+    const group = allGroups[label];
+
+    const income = getAverage(
+        group.map(c => getNumber(c.annual_income))
+            .filter(v => v !== null)
+    );
+
+    const spending = getAverage(
+        group.map(c => getNumber(c.spending_score))
+            .filter(v => v !== null)
+    );
+
+    const incomeType =
+        income === null || overallIncome === null ? "Unknown" :
+        income < overallIncome * 0.85 ? "Low Income" :
+        income > overallIncome * 1.15 ? "High Income" :
+        "Medium Income";
+
+    const spendingType =
+        spending === null || overallSpending === null ? "Unknown" :
+        spending < overallSpending * 0.85 ? "Low Spending" :
+        spending > overallSpending * 1.15 ? "High Spending" :
+        "Medium Spending";
+
+    return `
+        <tr>
+            <td style="padding:8px; border-bottom:1px solid #edf0f6;">
+                Segment ${label}
+            </td>
+            <td style="padding:8px; border-bottom:1px solid #edf0f6;">
+                ${incomeType} - ${spendingType}
+            </td>
+        </tr>
+    `;
+
+}).join("");
+
+            // UPDATE CUSTOMER SEGMENT TABLE
+
+            const tableBody = document.getElementById("segmentTableBody");
+
+            tableBody.innerHTML = labels.map((label, index) => `
+             <tr>
+                <td style="padding:3px; white-space:nowrap;border-bottom:1px solid #edf0f6;">
+                 Segment ${label}
+                 </td>
+                 <td style="padding:3px; white-space:nowrap;border-bottom:1px solid #edf0f6;">
+                     ${counts[index]}
+                    </td>
+                <td style="padding:3px; white-space:nowrap;border-bottom:1px solid #edf0f6;">
+                 ${averageIncomes[index].toFixed(1)}
+                 </td>
+                 <td style="padding:3px; white-space:nowrap;border-bottom:1px solid #edf0f6;">
+                 ${averageSpendings[index].toFixed(1)}
+                 </td>
+            </tr>
+            `).join("");
+            // KPI VALUES
+
+            const incomes = customers
+                .map(c => getNumber(c.annual_income))
+                .filter(v => v !== null);
+
+            const spendings = customers
+                .map(c => getNumber(c.spending_score))
+                .filter(v => v !== null);
+
+            document.getElementById("totalCustomers").textContent =
+                customers.length;
+
+            document.getElementById("totalSegments").textContent =
+                labels.length;
+
+            const incomeAverage = getAverage(incomes);
+            const spendingAverage = getAverage(spendings);
+
+            document.getElementById("averageIncome").textContent =
+                incomeAverage === null
+                    ? "--"
+                    : incomeAverage.toFixed(1);
+
+            document.getElementById("averageSpending").textContent =
+                spendingAverage === null
+                    ? "--"
+                    : spendingAverage.toFixed(1);
+
+            // 1. CUSTOMER DISTRIBUTION
+
+            drawChart("segmentChart", {
+                type: "doughnut",
+                data: {
+                    labels: labels.map(x => "Segment " + x),
+                    datasets: [{
+                        data: counts,
+                        backgroundColor: colors,
+                        borderWidth: 3,
+                        borderColor: "#ffffff",
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    ...baseOptions(),
+                    cutout: "68%"
+                }
+            });
+
+            // 2. CUSTOMER COUNT
+
+            drawChart("countChart", {
+                type: "bar",
+                data: {
+                    labels: labels.map(x => "Segment " + x),
+                    datasets: [{
+                        label: "Customers",
+                        data: counts,
+                        backgroundColor: "#1769ff",
+                        borderRadius: 6,
+                        maxBarThickness: 45
+                    }]
+                },
+                options: {
+                    ...baseOptions(),
+                    scales: {
+                        x: {
+                            grid: { display: false }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: { precision: 0 }
+                        }
+                    }
+                }
+            });
+
+            // 3. INCOME VS SPENDING
+
+            const points = customers
+                .map(c => ({
+                    x: getNumber(c.annual_income),
+                    y: getNumber(c.spending_score)
+                }))
+                .filter(p => p.x !== null && p.y !== null);
+
+            drawChart("incomeChart", {
+                type: "scatter",
+                data: {
+                    datasets: [{
+                        label: "Customers",
+                        data: points,
+                        backgroundColor: "#1769ff",
+                        pointRadius: 6,
+                        pointHoverRadius: 9
+                    }]
+                },
+                options: {
+                    ...baseOptions(),
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: "Annual Income"
+                            },
+                            grid: {
+                                color: "#f0f3f9"
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: "Spending Score"
+                            },
+                            grid: {
+                                color: "#f0f3f9"
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 4. AVERAGE INCOME
+
+            drawChart("avgIncomeChart", {
+                type: "bar",
+                data: {
+                    labels: labels.map(x => "Segment " + x),
+                    datasets: [{
+                        label: "Average Income",
+                        data: averageIncomes,
+                        backgroundColor: "#35a5ff",
+                        borderRadius: 6,
+                        maxBarThickness: 45
+                    }]
+                },
+                options: {
+                    ...baseOptions(),
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+
+            // 5. AVERAGE SPENDING
+
+            drawChart("avgSpendingChart", {
+                type: "bar",
+                data: {
+                    labels: labels.map(x => "Segment " + x),
+                    datasets: [{
+                        label: "Average Spending Score",
+                        data: averageSpendings,
+                        backgroundColor: "#725cff",
+                        borderRadius: 6,
+                        maxBarThickness: 45
+                    }]
+                },
+                options: {
+                    ...baseOptions(),
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+
+            // EMPTY DATA MESSAGE
+
+            const message = document.getElementById("message");
+
+            if (customers.length === 0) {
+                message.textContent = "No customer records available.";
+            } else if (assigned.length === 0) {
+                message.textContent =
+                    "Customer records are available, but no assigned segments were found.";
+            } else {
+                message.textContent = "";
+            }
+        }
+
+        // LOAD CUSTOMER DATA
+
+        async function loadInsights() {
+
+            const message = document.getElementById("message");
+
+            try {
+
+                message.textContent = "Loading customer insights...";
+
+                const response = await fetch("/api/customers");
+
+                if (!response.ok) {
+                    throw new Error("Could not load customer data.");
+                }
+
+                const data = await response.json();
+
+                if (!Array.isArray(data)) {
+                    throw new Error("Unexpected customer data format.");
+                }
+
+                allCustomers = data;
+
+                const filter =
+                    document.getElementById("segmentFilter");
+
+                const previousValue = filter.value;
+
+                const clusters = [...new Set(
+                    allCustomers
+                        .map(c => getCluster(c))
+                        .filter(v => v !== null)
+                        .map(v => String(v))
+                )].sort((a, b) => Number(a) - Number(b));
+
+                filter.innerHTML =
+                    '<option value="all">All Segments</option>';
+
+                clusters.forEach(cluster => {
+
+                    const option = document.createElement("option");
+
+                    option.value = cluster;
+                    option.textContent = "Segment " + cluster;
+
+                    filter.appendChild(option);
+
+                });
+
+                if (clusters.includes(previousValue)) {
+                    filter.value = previousValue;
+                }
+
+                updateCharts();
+
+            } catch (error) {
+
+                console.error(error);
+
+                message.textContent =
+                    "Unable to load customer insights. Check your Flask server and customer API.";
+
+            }
+        }
+
+        document.getElementById("segmentFilter")
+            .addEventListener("change", updateCharts);
+
+        loadInsights();
+
+    </script>
+
+</body>
+</html>

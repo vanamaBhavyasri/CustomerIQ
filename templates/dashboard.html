@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CustomerIQ | Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #263247;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 240px;
+            background: #ffffff;
+            padding: 28px 20px;
+            border-right: 1px solid #e8edf4;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #3157d5;
+            margin-bottom: 45px;
+        }
+
+        .menu-title {
+            color: #929bad;
+            font-size: 12px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .menu a {
+            display: block;
+            text-decoration: none;
+            color: #596579;
+            padding: 13px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .menu a.active,
+        .menu a:hover {
+            background: #edf1ff;
+            color: #3157d5;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 26px;
+        }
+
+        .topbar p {
+            color: #929bad;
+            margin-top: 7px;
+            font-size: 14px;
+        }
+
+        .profile {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            border: 1px solid #e8edf4;
+        }
+
+        .stat-card p {
+            color: #929bad;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h2 {
+            font-size: 27px;
+            color: #263247;
+        }
+
+        .stat-card span {
+            display: block;
+            margin-top: 8px;
+            color: #3157d5;
+            font-size: 12px;
+        }
+
+        /* CONTENT CARDS */
+
+        .content-card {
+            background: white;
+            border: 1px solid #e8edf4;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 25px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 12px;
+        }
+
+        .section-heading h2 {
+            font-size: 18px;
+        }
+
+        .section-heading p {
+            color: #929bad;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .status {
+            background: #e8f8ef;
+            color: #16834b;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 15px 12px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 13px;
+        }
+
+        th {
+            color: #929bad;
+            font-weight: 600;
+        }
+
+        td {
+            color: #465268;
+        }
+
+        .cluster {
+            background: #edf1ff;
+            color: #3157d5;
+            padding: 6px 10px;
+            border-radius: 15px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #929bad;
+        }
+
+/* ADD CUSTOMER FORM */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.form-grid label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #465268;
+}
+
+.form-grid input,
+.form-grid select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce2ec;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 14px;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+    outline: none;
+    border-color: #3157d5;
+}
+
+.add-btn {
+    background: #3157d5;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.add-btn:hover {
+    background: #2445b5;
+}
+
+/* CUSTOMER TABLE ACTION BUTTONS */
+
+.action-btn {
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.edit-btn {
+    background: #edf3ff;
+    color: #3157d5;
+    border: 1px solid #d5e3ff;
+}
+
+.edit-btn:hover {
+    background: #3157d5;
+    color: white;
+    box-shadow: 0 4px 12px rgba(49, 87, 213, 0.2);
+    transform: translateY(-2px);
+}
+
+.delete-btn {
+    background: #fff0f0;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+    color: white;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+    transform: translateY(-2px);
+}
+
+#formMessage {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 1000px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 18px;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .menu a {
+                margin-right: 5px;
+            }
+
+            .main {
+                padding: 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        nav a {
+    display: block;
+    text-decoration: none;
+    color: #64748b;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #eaf1ff;
+    color: #1769ff;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">CustomerIQ.</div>
+
+        <p class="menu-title">Main Menu</p>
+
+        <nav>
+            <a href="/">Home</a>
+    <a href="/">Dashboard</a>
+    <a href="/customers">Customers</a>
+    <a href="/prediction">AI Prediction</a>
+    <a href="/analytics">Segment Analytics</a>
+    <a href="/insights">Customer Insights</a>
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Welcome to your CustomerIQ analytics platform.</p>
+            </div>
+
+            <div class="profile">
+                Customer Analytics
+            </div>
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Customers</p>
+                <h2 id="totalCustomers">--</h2>
+                <span>Registered customers</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Income</p>
+                <h2 id="averageIncome">--</h2>
+                <span>Annual income (k$)</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Spending</p>
+                <h2 id="averageSpending">--</h2>
+                <span>Spending score</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Available Segments</p>
+                <h2 id="totalClusters">--</h2>
+                <span>Distinct assigned clusters</span>
+            </div>
+
+        </section>
+
+
+<!-- ADD CUSTOMER FORM -->
+
+<section class="content-card" id="addCustomer">
+
+    <div class="section-heading">
+        <div>
+            <h2>Add New Customer</h2>
+            <p>Enter customer details to register a new customer.</p>
+        </div>
+    </div>
+
+    <form id="customerForm">
+
+        <div class="form-grid">
+
+            <div>
+                <label for="name">Customer Name</label>
+                <input type="text" id="name" required placeholder="Enter name">
+            </div>
+
+            <div>
+                <label for="age">Age</label>
+                <input type="number" id="age" min="1" max="120" required placeholder="Enter age">
+            </div>
+
+            <div>
+                <label for="gender">Gender</label>
+                <select id="gender" required>
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="income">Annual Income (k$)</label>
+                <input type="number" id="income" min="0.01" step="0.01" required placeholder="Enter income">
+            </div>
+
+            <div>
+                <label for="spending">Spending Score (1-100)</label>
+                <input type="number" id="spending" min="1" max="100" required placeholder="Enter score">
+            </div>
+
+        </div>
+
+        <button type="submit" class="add-btn">
+            + Add Customer
+        </button>
+
+        <p id="formMessage"></p>
+
+    </form>
+
+</section>
+
+<!-- EDIT CUSTOMER FORM -->
+
+<section class="content-card" id="editCustomer" style="display:none;">
+
+    <div class="section-heading">
+        <div>
+            <h2>Edit Customer Details</h2>
+            <p>Update the selected customer's information.</p>
+        </div>
+    </div>
+
+    <form id="editCustomerForm">
+
+        <input type="hidden" id="editCustomerId">
+
+        <div class="form-grid">
+
+            <div>
+                <label for="editName">Customer Name</label>
+                <input type="text" id="editName" required>
+            </div>
+
+            <div>
+                <label for="editAge">Age</label>
+                <input type="number" id="editAge" min="1" max="120" required>
+            </div>
+
+            <div>
+                <label for="editGender">Gender</label>
+                <select id="editGender" required>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="editIncome">Annual Income (k$)</label>
+                <input type="number" id="editIncome" min="0.01" step="0.01" required>
+            </div>
+
+            <div>
+                <label for="editSpending">Spending Score (1-100)</label>
+                <input type="number" id="editSpending" min="1" max="100" required>
+            </div>
+
+        </div>
+
+        <button type="submit" class="add-btn">
+            Save Changes
+        </button>
+
+        <button type="button" class="add-btn"
+                style="background:#64748b;"
+                onclick="cancelEdit()">
+            Cancel
+        </button>
+
+        <p id="editMessage"></p>
+
+    </form>
+
+</section>
+
+
+        <!-- CUSTOMER TABLE -->
+        <section class="content-card" id="customers">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Customer Records</h2>
+                    <p>Customer information from your database</p>
+                </div>
+
+                <span class="status">Live Database</span>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Annual Income</th>
+                            <th>Spending Score</th>
+                            <th>Cluster</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="customerTable">
+                        <tr>
+                            <td colspan="8" class="empty">
+                                Loading customers...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <p style="color:#929bad; font-size:12px; text-align:center;">
+            © 2026 CustomerIQ | Customer Segmentation Analytics
+        </p>
+
+    </main>
+
+</div>
+
+<script>
+
+    async function loadDashboard() {
+
+        const table = document.getElementById("customerTable");
+
+        try {
+
+            const response = await fetch("/api/customers");
+
+            if (!response.ok) {
+                throw new Error("Unable to load customers");
+            }
+
+            const customers = await response.json();
+
+            document.getElementById("totalCustomers").textContent =
+                customers.length;
+
+            if (customers.length === 0) {
+
+                document.getElementById("averageIncome").textContent = "0";
+                document.getElementById("averageSpending").textContent = "0";
+                document.getElementById("totalClusters").textContent = "0";
+
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="empty">
+                            No customers found. Add customer records to get started.
+                        </td>
+                    </tr>
+                `;
+
+                return;
+            }
+
+            const averageIncome = customers.reduce(
+                (sum, customer) => sum + Number(customer.annual_income), 0
+            ) / customers.length;
+
+            const averageSpending = customers.reduce(
+                (sum, customer) => sum + Number(customer.spending_score), 0
+            ) / customers.length;
+
+            const clusters = new Set(
+                customers
+                    .map(customer => customer.cluster)
+                    .filter(cluster => cluster !== null)
+            );
+
+            document.getElementById("averageIncome").textContent =
+                averageIncome.toFixed(1);
+
+            document.getElementById("averageSpending").textContent =
+                averageSpending.toFixed(1);
+
+            document.getElementById("totalClusters").textContent =
+                clusters.size;
+
+            table.innerHTML = customers.map(customer => `
+                <tr>
+                    <td>${customer.customer_id}</td>
+                    <td>${escapeHTML(customer.name)}</td>
+                    <td>${customer.age}</td>
+                    <td>${escapeHTML(customer.gender)}</td>
+                    <td>${Number(customer.annual_income).toFixed(1)}</td>
+                    <td>${customer.spending_score}</td>
+                    <td>
+                        ${
+                            customer.cluster === null
+                            ? "Not assigned"
+                            : `<span class="cluster">${customer.cluster}</span>`
+                        }
+                    </td>
+                    
+                    <td>
+                        <button
+                            class="action-btn edit-btn"
+                                 onclick="editCustomer(${customer.customer_id})">
+                                    ✎ Edit
+                        </button>
+
+                        <button
+                            class="action-btn delete-btn"
+                             onclick="deleteCustomer(${customer.customer_id})">
+                                    ✕ Delete
+                        </button>
+                    </td>
+                </tr>
+            `).join("");
+
+        } catch (error) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="7" class="empty">
+                        Could not load customer data. Please check the backend.
+                    </td>
+                </tr>
+            `;
+
+            console.error(error);
+        }
+    }
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]);
+    }
+
+
+    // ADD NEW CUSTOMER
+
+    document.getElementById("customerForm").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const message = document.getElementById("formMessage");
+        const button = document.querySelector(".add-btn");
+
+        const customerData = {
+            name: document.getElementById("name").value.trim(),
+            age: Number(document.getElementById("age").value),
+            gender: document.getElementById("gender").value,
+            annual_income: Number(document.getElementById("income").value),
+            spending_score: Number(document.getElementById("spending").value)
+        };
+
+        try {
+
+            button.disabled = true;
+            button.textContent = "Adding...";
+
+            const response = await fetch("/api/customers", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(customerData)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Failed to add customer");
+            }
+
+            message.style.color = "green";
+            message.textContent = "Customer added successfully!";
+
+            document.getElementById("customerForm").reset();
+
+            // Refresh dashboard and customer table
+            await loadDashboard();
+
+        } catch (error) {
+
+            message.style.color = "red";
+            message.textContent = error.message;
+
+            console.error("Add customer error:", error);
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "+ Add Customer";
+
+        }
+
+    });
+
+// =================================
+// EDIT CUSTOMER
+// =================================
+
+async function editCustomer(customerId) {
+
+    try {
+
+        const response = await fetch(`/api/customers/${customerId}`);
+
+        const customer = await response.json();
+
+        if (!response.ok) {
+            throw new Error(customer.error || "Unable to get customer");
+        }
+
+        // Fill the edit form with existing customer details
+
+        document.getElementById("editCustomerId").value =
+            customer.customer_id;
+
+        document.getElementById("editName").value =
+            customer.name;
+
+        document.getElementById("editAge").value =
+            customer.age;
+
+        document.getElementById("editGender").value =
+            customer.gender;
+
+        document.getElementById("editIncome").value =
+            customer.annual_income;
+
+        document.getElementById("editSpending").value =
+            customer.spending_score;
+
+        // Show edit form
+
+        document.getElementById("editCustomer").style.display = "block";
+
+        document.getElementById("editCustomer").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+
+        alert(error.message);
+        console.error(error);
+
+    }
+
+}
+
+
+// SAVE UPDATED CUSTOMER
+
+document.getElementById("editCustomerForm").addEventListener(
+    "submit", async function(event) {
+
+        event.preventDefault();
+
+        const customerId =
+            document.getElementById("editCustomerId").value;
+
+        const customerData = {
+
+            name: document.getElementById("editName").value.trim(),
+
+            age: Number(document.getElementById("editAge").value),
+
+            gender: document.getElementById("editGender").value,
+
+            annual_income:
+                Number(document.getElementById("editIncome").value),
+
+            spending_score:
+                Number(document.getElementById("editSpending").value)
+
+        };
+
+        const message = document.getElementById("editMessage");
+
+        try {
+
+            const response = await fetch(`/api/customers/${customerId}`, {
+
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(customerData)
+
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Update failed");
+            }
+
+            message.style.color = "green";
+            message.textContent = "Customer updated successfully!";
+
+            await loadDashboard();
+
+            setTimeout(() => {
+                document.getElementById("editCustomer").style.display = "none";
+            }, 1000);
+
+        } catch (error) {
+
+            message.style.color = "red";
+            message.textContent = error.message;
+
+            console.error("Update error:", error);
+
+        }
+
+    }
+);
+
+
+// CANCEL EDIT
+
+function cancelEdit() {
+
+    document.getElementById("editCustomer").style.display = "none";
+
+    document.getElementById("editCustomerForm").reset();
+
+}
+
+// =================================
+// DELETE CUSTOMER
+// =================================
+
+async function deleteCustomer(customerId) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this customer?"
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/customers/${customerId}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Unable to delete customer");
+        }
+
+        alert("Customer deleted successfully!");
+
+        // Refresh dashboard
+        await loadDashboard();
+
+    } catch (error) {
+
+        alert(error.message);
+        console.error("Delete error:", error);
+
+    }
+
+}
+
+
+
+    // Load dashboard when page opens
+    loadDashboard();
+
+
+</script>
+
+</body>
+</html>
