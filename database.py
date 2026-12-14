@@ -2,11 +2,14 @@ import sqlite3
 import pandas as pd
 
 # 1. Database file name
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-DB_NAME = BASE_DIR / "customeriq.db"
 
+DB_NAME = Path(
+    os.environ.get("DATABASE_PATH", BASE_DIR / "customeriq.db")
+)
 
 # 2. Connect to the database
 def get_connection():
